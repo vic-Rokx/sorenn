@@ -1,0 +1,872 @@
+<!doctype html>
+<html data-vapor-wasm="/_vapor/vapor.0a7ecc0924.wasm" data-vapor-browser="/_vapor/browser.4c4c45d709.js" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV - Soren Nellemann</title>
+    <meta name="description" content="Exhibitions, awards, education and artist statement of Søren Nellemann, a Danish painter and sculptor based in Brooklyn." />
+    <link rel="canonical" href="https://sorenn.com/cv" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CV - Soren Nellemann" />
+    <meta property="og:description" content="Exhibitions, awards, education and artist statement of Søren Nellemann, a Danish painter and sculptor based in Brooklyn." />
+    <meta property="og:url" content="https://sorenn.com/cv" />
+    <meta property="og:image" content="https://sorenn.com/assets/landingpage.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <meta name="google-site-verification" content="12aR_338F0VaglKbfvPLczdZV_Ej6AVx9Ef7M4ULfLU" />
+    <link rel="icon" href="/assets/icon.webp" type="image/webp" />
+    <link rel="preload" href="/assets/fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/_vapor/vapor.0a7ecc0924.wasm" as="fetch" type="application/wasm" crossorigin />
+    <script>
+      // Before the first paint, so a dark page never flashes white.
+      if ((localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark")
+        document.documentElement.setAttribute("data-theme", "dark");
+      // Going from page to page loads no HTML, so the tab gets its title here.
+      addEventListener("DOMContentLoaded", () => {
+        const show = () => {
+          const title = document.querySelector("[data-title]")?.getAttribute("data-title");
+          if (title && title !== document.title) document.title = title;
+        };
+        new MutationObserver(show).observe(document.getElementById("contents"), {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["data-title"],
+        });
+      });
+    </script>
+    <script type="module" src="/_vapor/bundle.f876e00f54.js"></script>
+    <style>
+      :root {
+        --header: 60px;
+        --gutter: 50px;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        background-color: rgb(var(--background));
+        color: rgb(var(--text));
+      }
+      div,
+      p {
+        min-width: 0;
+      }
+      p,
+      h1,
+      h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        appearance: none;
+        border: 0;
+        padding: 0;
+        background: none;
+      }
+      :focus-visible {
+        outline: 2px solid rgb(var(--text));
+        outline-offset: 4px;
+      }
+
+      /* For screen readers and search engines. */
+      #contents .unseen {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* Around every page */
+      #contents .header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        height: var(--header);
+        padding: 0 var(--gutter);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        background: rgb(var(--background));
+      }
+      #contents .mark {
+        justify-self: start;
+        display: block;
+      }
+      #contents .mark img {
+        display: block;
+        width: 32px;
+        height: 32px;
+      }
+      #contents .wide {
+        justify-self: end;
+      }
+      #contents .menu-button {
+        display: none;
+        justify-self: end;
+        padding: 12px 0 12px 12px;
+      }
+      #contents .side {
+        position: fixed;
+        z-index: 5;
+        top: var(--header);
+        left: var(--gutter);
+        align-items: flex-start;
+        gap: 9px;
+      }
+      #contents .place {
+        display: block;
+        width: fit-content;
+        border-bottom: 1px solid transparent;
+        cursor: pointer;
+      }
+      #contents .side .place,
+      #contents .links .place {
+        border-bottom-color: rgb(var(--line));
+      }
+      #contents .place:hover,
+      #contents .place[aria-current="page"] {
+        border-bottom-color: rgb(var(--text));
+      }
+      #contents .theme::after {
+        content: "./dark";
+        font: 500 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      [data-theme="dark"] #contents .theme::after {
+        content: "./light";
+      }
+      #contents #menu {
+        display: none;
+      }
+
+      /* A picture is as large as fits in --w by --h, and never cut. */
+      #contents .picture {
+        display: block;
+        width: min(var(--w), var(--h) * (var(--ratio)));
+        height: auto;
+        aspect-ratio: var(--ratio);
+      }
+
+      /* The front page */
+      #contents .front {
+        --w: 60vw;
+        --h: calc(100dvh - var(--header) - 120px);
+        width: 100%;
+        height: calc(100dvh - var(--header));
+        overflow: hidden;
+      }
+      #contents .frame {
+        position: relative;
+        display: block;
+      }
+      #contents .frame::before,
+      #contents .frame::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        border: 0 solid rgb(var(--line));
+      }
+      #contents .frame::before {
+        inset: 0 -100vw;
+        border-block-width: 1px;
+      }
+      #contents .frame::after {
+        inset: -100vh 0;
+        border-inline-width: 1px;
+      }
+      #contents .enter {
+        position: absolute;
+        right: 4px;
+        bottom: 100%;
+        width: auto;
+      }
+      #contents .frame:hover .enter {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Lists of works */
+      #contents .works {
+        --w: 50vw;
+        --h: calc(100dvh - var(--header) - 60px);
+        width: 100%;
+        align-items: center;
+        gap: 110px;
+        padding: 4px 0 110px;
+      }
+      #contents .work {
+        position: relative;
+        display: block;
+      }
+      #contents .caption {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        /* To the edge of the window. */
+        width: calc(50vw - 50%);
+        padding-left: 8px;
+      }
+      #contents .caption p {
+        width: 100%;
+      }
+      #contents .caption p:first-child {
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid rgb(var(--line));
+      }
+      #contents .work:hover .caption p:first-child {
+        border-bottom-color: rgb(var(--text));
+      }
+
+      /* One work */
+      #contents .one {
+        --w: calc(100vw - 420px);
+        --h: calc(100dvh - var(--header) - 70px);
+        width: 100%;
+        align-items: center;
+        padding: 4px 0 24px;
+      }
+      /* As wide as the picture, unless that is too narrow for the words. */
+      #contents .below {
+        width: max(340px, min(var(--w), var(--h) * (var(--ratio))));
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        padding-top: 14px;
+      }
+      #contents .turn {
+        flex: none;
+      }
+      /* Room for medium and size, so they show without scrolling. */
+      #contents .with-facts {
+        --h: calc(100dvh - var(--header) - 125px);
+      }
+      #contents .title {
+        flex-wrap: wrap;
+        gap: 0 14px;
+      }
+
+      #contents .nothing {
+        width: 100%;
+        height: calc(100dvh - var(--header) * 2);
+        padding: 0 20px;
+      }
+
+      /* The CV */
+      #contents .cv {
+        width: calc(100% - 480px);
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 40px 0 110px;
+        gap: 56px;
+      }
+      #contents .cv-title {
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      #contents .part {
+        width: 100%;
+        gap: 24px;
+        padding-top: 16px;
+        border-top: 1px solid rgb(var(--line));
+      }
+      #contents .part-title {
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      #contents .group {
+        width: 100%;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      #contents .when {
+        flex: 0 0 110px;
+      }
+      #contents .entries {
+        flex: 1;
+        gap: 16px;
+      }
+      #contents .statement {
+        padding-left: 134px;
+      }
+      #contents .links {
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding-top: 4px;
+      }
+
+      @media (max-width: 1023px) {
+        :root {
+          --gutter: 28px;
+        }
+        /* The name moves aside, as the links need the middle. */
+        #contents .header {
+          grid-template-columns: auto auto 1fr;
+          column-gap: 16px;
+        }
+        #contents .cv {
+          width: calc(100% - 230px);
+          margin: 0 28px 0 auto;
+        }
+        #contents .group {
+          flex-direction: column;
+          gap: 8px;
+        }
+        #contents .when {
+          flex: none;
+        }
+        #contents .when:empty {
+          display: none;
+        }
+        #contents .statement {
+          padding-left: 0;
+        }
+      }
+
+      @media (max-width: 767px) {
+        :root {
+          --gutter: 14px;
+        }
+        #contents .header {
+          grid-template-columns: 1fr auto 1fr;
+          column-gap: 0;
+        }
+        #contents .side,
+        #contents .wide {
+          display: none;
+        }
+        #contents .menu-button {
+          display: block;
+        }
+        #contents #menu {
+          display: flex;
+          position: fixed;
+          z-index: 9;
+          inset: var(--header) 0 0;
+          align-items: flex-start;
+          gap: 4px;
+          padding: 16px var(--gutter);
+          overflow-y: auto;
+          background: rgb(var(--background));
+        }
+        #contents #menu .place {
+          padding: 8px 0;
+        }
+        #contents #menu .place p,
+        #contents #menu .theme::after {
+          font-size: 20px;
+        }
+        #contents .front {
+          --w: 90vw;
+        }
+        #contents .works,
+        #contents .one {
+          --w: 100vw;
+          gap: 48px;
+          padding-top: 0;
+        }
+        #contents .one {
+          gap: 0;
+        }
+        #contents .caption {
+          position: static;
+          width: 100vw;
+          margin-left: calc(50% - 50vw);
+          padding: 10px var(--gutter) 0;
+        }
+        #contents .below {
+          width: 100%;
+          padding: 14px var(--gutter) 0;
+        }
+        #contents .cv {
+          width: 100%;
+          margin: 0;
+          padding: 24px var(--gutter) 72px;
+          gap: 44px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/_vapor/style.3b83b03a8d.css" />
+  <link rel="stylesheet" href="/_vapor/style_variables.c2a41789b6.css" /></head>
+
+  <body>
+    <main id="contents" style="display: contents"><div  id="Flex_OIm3f-gk" data-vp="" class="page lay_uFXEF3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " data-title="CV - Soren Nellemann">
+<div  id="Flex_zqROb2-gk" data-vp="" class="header lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Link_tAFOP3-gk" data-vp="" class="mark lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/">
+<img  id="Imag_5n7b21-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " width="32" height="32" src="/assets/icon.webp"alt="">
+</img>
+</a>
+<a  id="Link_caJVN4-gk" data-vp="" class="name lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/">
+<p  id="Text_1zlk94-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">Soren Nellemann</p>
+</a>
+<div  id="Flex_yZFmH2-gk" data-vp="" class="wide lay_XKzRA2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<button  id="CtxB_y64pK4-gk" data-vp="" class="place theme lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_yEyei2 " aria-label="Switch between light and dark">
+</button>
+<a  id="Redi_HALd2-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="https://www.instagram.com/soren_nellemann/">
+<p  id="Text_QXyWl3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./instagram</p>
+</a>
+<a  id="Redi_dzk1X-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="mailto:sorenrokx@gmail.com">
+<p  id="Text_QA96p1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./contact</p>
+</a>
+<a  id="Link_XAXRz1-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="page" href="/cv">
+<p  id="Text_2A36x1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./cv</p>
+</a>
+</div>
+<button  id="CtxB_SRxYO2-gk" data-vp="" class="menu-button lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_yEyei2 " aria-expanded="false" aria-controls="menu">
+<p  id="Text_RDRS7-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./menu</p>
+</button>
+</div>
+<div  id="Flex_4IigU-gk" data-vp="" class="side lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " role="navigation" aria-label="Art">
+<a  id="Link_1Y8441-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art">
+<p  id="Text_GwdxK1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">art</p>
+</a>
+<a  id="Link_rzQWV3-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art/painting">
+<p  id="Text_8QAJl2-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">paintings</p>
+</a>
+<a  id="Link_KFZ9a1-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art/sculpture">
+<p  id="Text_FqgsS3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">sculptures</p>
+</a>
+<a  id="Link_138h82-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art/drawing">
+<p  id="Text_FwVyq-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">drawings</p>
+</a>
+</div>
+<section  id="Inte_EHeWX-gk" data-vp="" class="content lay_CbodI1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_oz8eg2-gk" data-vp="" class="cv lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_1YNfa2-gk" data-vp="" class="lay_gzf7g3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h1  id="Head_M03YR4-gk" data-vp="" class="cv-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Curriculum Vitae
+</h1>
+<p  id="Text_mLx0T3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_PXxdh3 ">Søren Nellemann. Brooklyn based Danish Painter and Sculptor.</p>
+</div>
+<div  id="Flex_645AU4-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_rDTBz-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Artist Statement
+</h2>
+<div  id="Flex_sogzv2-gk" data-vp="" class="statement lay_DoiC81 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_lUgaa2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">My artworks (public bronze sculptures, paintings and installations) are all about the stories and narratives behind the visual imagery presented. It is about what is below the surfaces, the holes and breaking the surface to convey deeper meaning or stories whether they are perceived as warm, positive, uncomfortable, raw or confusing – with humour. I love that often people convey their own stories and interpretation of my works, and talking to people without judgement is very much part of my practice.</p>
+<p  id="Text_KgbbF3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Visually I am inspired by the 17th century techniques and old masters into a contemporary presentation of the human figure – or human story, intermixing pop-art, graffiti, comics, cartoons with the figurative and realism and abstract expressionism, in a refreshed visual approach sort of experimenting with Willem de Kooning, Caravaggio, Tintoretto and Low-brow comics in a contemporary context, so the audience can see the raw or warm positive realities of our world today without biases.</p>
+<p  id="Text_Dw03W3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">My public bronze sculptures are infused with multifaceted narratives centred on living in today&#39;s world using contemporary imagery and humour to make it approachable and current.</p>
+</div>
+</div>
+<div  id="Flex_pip8B4-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_2fVM53-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Upcoming Exhibitions
+</h2>
+<div  id="Flex_NMjrE2-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_Xchg13-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+</div>
+<div  id="Flex_UbfTC-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_NuqC7-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_mCQMo3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">SBK Foundation, Museum and Gallery: 70th Anniversary</p>
+<p  id="Text_zSeAq1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Selected with 70 other artists for exhibition for the last decade 2015-2025, Amsterdam, January 24 - March 1, 2026</p>
+</div>
+<div  id="Flex_JRJ4D4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_GgFW54-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Paint/Peint</p>
+<p  id="Text_2tXh81-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Group exhibition at the Vrij Palais, Amsterdam, opening November 24, 2025</p>
+</div>
+<div  id="Flex_ZfAOJ3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_ny50F-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">ThisArtFair Foundation</p>
+<p  id="Text_1SR22-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">June 4-8, 2025: Competitive non-commercial curated art fair in Amsterdam</p>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_vORbI2-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_O5Pst-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Solo Exhibitions
+</h2>
+<div  id="Flex_frUls3-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_JPmHA4-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_yAUgR3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2023</p>
+</div>
+<div  id="Flex_1C12S4-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_WEVbs1-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_VOCNG-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">&#39;Darkness and Light&#39;</p>
+<p  id="Text_n9IS23-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">What Art Can Do Gallery, Amsterdam, October 18 - November 31, 2023</p>
+<div  id="Flex_3iGuC1-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_ocOUz2-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.wacd.org">
+<p  id="Text_Vh2OS-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.wacd.org</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_3iTSr2-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_m4T7o1-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_yocb11-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2022</p>
+</div>
+<div  id="Flex_7SJeK2-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_wDy9w3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_wwE8U-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">&#39;Seven-Heaven&#39;</p>
+<p  id="Text_uofeb2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Cultural Art Center &#39;Godsbanen&#39;, Århus, Denmark, July 1 - August 8, 2022</p>
+<div  id="Flex_sVrwJ-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_zPB9X1-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.godsbanen.dk">
+<p  id="Text_kZ8Dy2-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.godsbanen.dk</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_F3EDG2-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_JLXkJ-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Group Exhibitions
+</h2>
+<div  id="Flex_r2dWE-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_5Z6gM3-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_hqLuz1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2025</p>
+</div>
+<div  id="Flex_dsw5O2-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_JcQ7m3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_8ogxF3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">SBK Foundation, Museum and Gallery: 70th Anniversary</p>
+<p  id="Text_MA5kA4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Selected with 70 other artists for exhibition for the last decade 2015-2025, Amsterdam, November 22 - December 31</p>
+</div>
+<div  id="Flex_DmIsw2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_UhCOg1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">THIS Art Fair Amsterdam</p>
+<p  id="Text_9Z2dZ4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">June 5-8: Selected to be part of THIS Art Fair, a curated non-commercial art fair with artists only and art professionals as mentors</p>
+</div>
+<div  id="Flex_9lrGB4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_XOOq1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">BigArt Fair</p>
+<p  id="Text_D9j89-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Amsterdam, Fall 2025</p>
+</div>
+<div  id="Flex_HCoVI1-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_Rd5zg3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Tribeca Ball 2025</p>
+<p  id="Text_X5pfG2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">New York Academy of Art</p>
+</div>
+<div  id="Flex_dpqly-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_i4fzy1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Mount Clair Group Exhibition</p>
+<p  id="Text_YVQgW4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">New Jersey, April 25 - May 30, curated by Kate Moger, Associate Director, Albertz Benda Gallery New York</p>
+</div>
+<div  id="Flex_EsSa13-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_JlYLp3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Grimshaw-Gudewicz Art Gallery, Massachusetts</p>
+<p  id="Text_OGhv82-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">&quot;Bearing Witness Installation&quot; exhibition as finalist for the Holocaust and Genocide Memorial (Button Project), March-April</p>
+</div>
+<div  id="Flex_oK7BQ3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_5OiO3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Lage D&#39;or</p>
+<p  id="Text_EjuvE2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Surrealist group exhibition, London, opening May 5, 2025, curated by Baharak Deghan</p>
+</div>
+</div>
+</div>
+<div  id="Flex_yDcb61-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_CnHx-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_stgzy1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2023-24</p>
+</div>
+<div  id="Flex_DKnaO-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_SgF7l2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_ttDb84-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Solo exhibition at Gallery WACD, October 1 - November 1, 2023, Amsterdam, the Netherlands</p>
+<div  id="Flex_lAvpC4-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_7bwsC4-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.whatartcando.com">
+<p  id="Text_bQbfh3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.whatartcando.com</p>
+</a>
+</div>
+</div>
+<div  id="Flex_JI0Ff2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_SZDX44-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Surrealist Group Exhibition with Baharak Deghan, Barcelona, May 2024</p>
+</div>
+<div  id="Flex_JtZiH2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_kAdsO2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">2 years Masters at New York Academy of Art (NYAA)</p>
+</div>
+<div  id="Flex_jGlHO3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_5iuL44-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Tribeca Ball, New York Academy of Art</p>
+</div>
+<div  id="Flex_fANY13-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_iOK293-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Springboard Art Fair for COVID graduates (competitive), Utrecht, Netherlands, June 8-11, 2023</p>
+</div>
+<div  id="Flex_n8ghc3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_NSjlW2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Amsterdam Art Week - Private VIP showing of two of my paintings, May 31 - June 4</p>
+</div>
+<div  id="Flex_oWw8L3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_or0iE2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Studio work and experimentation at Artist Community See-Lab, den Haag</p>
+</div>
+<div  id="Flex_ytCcH-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_c6YA74-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Group exhibition at Crypt Gallery, London, UK, May 2023</p>
+</div>
+</div>
+</div>
+<div  id="Flex_9biBX3-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_45s8C2-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_3QQUN1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2022</p>
+</div>
+<div  id="Flex_i8ugj1-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_L7cKF2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_KOXvP-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Studio visit by Eugenio Viola, curator Italian Pavilion Venice Biennale 2022 (Stroom Den Haag)</p>
+</div>
+<div  id="Flex_IReYQ4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_kGxdW3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">BIGArt Fair</p>
+<p  id="Text_oEjOQ4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">November 4-6, Amsterdam, Bajes Kwartier</p>
+</div>
+<div  id="Flex_9asJ72-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_ivSw42-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Zandvoort Museum</p>
+<p  id="Text_VMfNL2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Light Installation and paintings, August 12 - October 8, 2022</p>
+</div>
+<div  id="Flex_ONC9i3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_6xANS3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Solo exhibition &quot;Seven-Heaven&quot; about seven deadly sins at Cultural Center &#39;Godsbanen&#39;, Århus, Denmark, July 1 - August 8, 2022</p>
+<div  id="Flex_SyMOW2-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_D3lnX1-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.godsbanen.dk">
+<p  id="Text_iQJTp3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.godsbanen.dk</p>
+</a>
+</div>
+</div>
+<div  id="Flex_Cf1cx-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_sPfTm1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Lage D&#39;or</p>
+<p  id="Text_45V8I-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Group exhibition Amsterdam-Almere Spring 2022, April 30 - May 29</p>
+</div>
+<div  id="Flex_M9ecl2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_B028W-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Commissioned bronze sculpture for Stenløse City Town square, Copenhagen: Black basalt stone bench with peeing dog with a big nose and big balls</p>
+</div>
+<div  id="Flex_NGXkn3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_JUTwB2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Commissioned sculpture for skater park behind the new Egedal Mayor municipal building, Denmark - COVID greeting sculpture</p>
+</div>
+</div>
+</div>
+<div  id="Flex_ouRAN-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_hQT8B3-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_av36Y4-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2021</p>
+</div>
+<div  id="Flex_QmDQ52-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_YOuwI-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_x10LT1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">This Art Fair</p>
+<p  id="Text_v0DKi2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Amsterdam, August 26-29, 2021</p>
+<div  id="Flex_kc5Tt-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_QAwBu3-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.thisartfair.com">
+<p  id="Text_M1Xca2-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.thisartfair.com</p>
+</a>
+</div>
+</div>
+<div  id="Flex_w0biE4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_RI3gj-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Various commissioned work of bronze sculptures for Ølstykke Railway Station, Copenhagen, Denmark and Smørum Cultural House, Smørum City, Denmark</p>
+</div>
+<div  id="Flex_qP7PZ4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_sMlCc4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Arti en Amicitiae Gallery</p>
+<p  id="Text_nOA2O-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Amsterdam Group Exhibition, June 28 - July 20, Amsterdam, The Netherlands</p>
+</div>
+<div  id="Flex_OZGWm-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_XAfs44-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Studio visit by Mladen Miljanovic to discuss political art (Mladen represented Serbia at the Venice Biennale)</p>
+</div>
+</div>
+</div>
+<div  id="Flex_qojYI2-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_1QQRe3-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_TfCot3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2020</p>
+</div>
+<div  id="Flex_m5raX3-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_IXTSF1-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_tOphM3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">COVID year:</p>
+<p  id="Text_2jnEr2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Kunstpodium T/Linda Koke, Cultural Center and Master Apprentice, Group Exhibition, January 16-26, Tilburg, the Netherlands</p>
+</div>
+</div>
+</div>
+<div  id="Flex_9Ukon-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_Roezi-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_5Lx382-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">2019</p>
+</div>
+<div  id="Flex_w4Owc3-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_QO8bP2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_aPPZl2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">&quot;Best Young Graduates 2019&quot;</p>
+<p  id="Text_tErlV2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">(with 31 other artists selected from 11 Dutch Art Academies) - SBK Foundation/Art Association Amsterdam annual show of best art graduates. Represented by SBK</p>
+</div>
+<div  id="Flex_9QeJU3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_VyAH-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">KABK Graduation Show</p>
+<p  id="Text_4lh8S-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">June-July 2019: Eden Valley Apple Orchard Co/Son (minus Daughter) inspired by H. Bosch 1503 painting &quot;Garden of Earthly Delights&quot;</p>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_tnb4t2-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_M7Mpd2-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Awards and Prizes
+</h2>
+<div  id="Flex_xK6xc1-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_hQ4VL2-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+</div>
+<div  id="Flex_fC7852-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_pJzqA2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_oEqQp-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">&quot;Best Art Graduate - Sprout Young Talent&quot;</p>
+<p  id="Text_SYrj9-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Selected by the SBK Foundation and Gallery with 30 other graduate artists from all 11 art academies in the Netherlands. Royal Academy of Fine Arts den Haag (KABK)</p>
+<div  id="Flex_7MlVv3-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_cQVm52-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="https://www.sbk.nl/en/sbk-sprouts-young-talents-2020/">
+<p  id="Text_9iCHM1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.sbk.nl</p>
+</a>
+<a  id="Redi_U24Xq-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="https://www.kabk.nl/agenda/sbk-sprouts-young-talents-2019">
+<p  id="Text_WMKOY1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.kabk.nl</p>
+</a>
+</div>
+</div>
+<div  id="Flex_iqbx32-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_uIkiC4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">SPOT Grant 2020</p>
+<p  id="Text_itTlk1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Stroom den Haag</p>
+</div>
+<div  id="Flex_BRECV2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_adas4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">LAM Museum grant 2021</p>
+<p  id="Text_oLt5i2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">For This Art Fair: LAM Museum and Art Foundation</p>
+</div>
+<div  id="Flex_xzsbm-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_bejVp-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">UK Signature Art Prize</p>
+<p  id="Text_WAIz6-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Painting category shortlisted with 5 other new graduates: 2021</p>
+</div>
+<div  id="Flex_Kjs8N1-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_S8TF1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Finalist (2nd place)</p>
+<p  id="Text_xc6SP-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Holocaust and Genocide Memorial Sculpture (Button Project): March-April, Grimshaw-Gudewicz Art Gallery, Massachusetts: &quot;Bearing Witness Installation&quot;</p>
+</div>
+<div  id="Flex_3AYTa2-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_AA7R81-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Artworks acquisition</p>
+<p  id="Text_CXJ2w1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">SBK foundation (2 works)</p>
+</div>
+<div  id="Flex_27qPF4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_RInp-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">SBK Foundation, Museum and Gallery: 70th Anniversary</p>
+<p  id="Text_vBUdJ4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Selected with 70 other artists for exhibition for the last decade 2015-2025, Amsterdam, November 22 - December 31</p>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_A6X4i2-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_dCyQK3-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Mentorship
+</h2>
+<div  id="Flex_BiZBR-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_Pezn14-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+</div>
+<div  id="Flex_7Pcze2-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_xBuJ51-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_iZJTO2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">5 month period of encounters/meetings with Helene Nyborg Bay (artistic director at Nikolaj Kunsthal, Copenhagen) - September 2020 to January 2021</p>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_ke8122-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_sta5o2-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Formal Education
+</h2>
+<div  id="Flex_E61RH3-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_mKI532-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+</div>
+<div  id="Flex_8DAv22-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_hHL7D4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_Palgm2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">MFA</p>
+<p  id="Text_zGWC34-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">New York Academy of Art, 2025</p>
+</div>
+<div  id="Flex_HvtVW3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_H3Ysv2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Bachelor of Fine Art</p>
+<p  id="Text_XAdc84-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Royal Academy of Fine Arts, 2015-2019, The Hague, Netherlands</p>
+</div>
+<div  id="Flex_bo69f4-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_G7uZ8-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_P4lGi3 ">Masters in Macro and Education Economics</p>
+<p  id="Text_1TeJ33-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Copenhagen University, 1990</p>
+</div>
+<div  id="Flex_Y3g294-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_bbhaS1-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Worked many years for the United Nations and World Bank across some 80 of the poorest countries in the world</p>
+</div>
+<div  id="Flex_q3dgd1-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_mNyCm-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Lived in Paris, Dominican Republic, Jakarta, Moscow, Washington DC, and the Netherlands</p>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_CEHlH3-gk" data-vp="" class="part lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h2  id="Head_qBBEW-gk" data-vp="" class="part-title lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_G406m2 ">Personal Details
+</h2>
+<div  id="Flex_k34zR2-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_rqH3M-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_ohcN64-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">Name</p>
+</div>
+<div  id="Flex_248MC4-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_T04F8-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_AlmE54-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Søren Nellemann</p>
+</div>
+</div>
+</div>
+<div  id="Flex_SD8g44-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_B7Yn6-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_lcVEJ1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">Nationality</p>
+</div>
+<div  id="Flex_ef0bw2-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_BQ5003-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_54yr74-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Denmark</p>
+</div>
+</div>
+</div>
+<div  id="Flex_U6qSk1-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_48FZf-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_T25ry1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">Website</p>
+</div>
+<div  id="Flex_Pi9va2-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_M7jV81-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_cy8A21-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_sHHEg-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="https://sorenn.com">
+<p  id="Text_fU4lM-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.sorenn.com</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_NKqiw3-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_Nzwg3-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_73oM93-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">Instagram</p>
+</div>
+<div  id="Flex_C0t9q3-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_CDSg74-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_FZs5Y2-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_KqV92-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="https://instagram.com/soren_nellemann">
+<p  id="Text_GK5ey2-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">@soren_nellemann</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_t380F1-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_V1bkJ4-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_Fy8bs-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">Email</p>
+</div>
+<div  id="Flex_pqh8D3-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_8xKTe-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_cJwd84-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_J22Ni2-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="mailto:sorenrokx@gmail.com">
+<p  id="Text_wOsoa-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">sorenrokx@gmail.com</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div  id="Flex_nZG23-gk" data-vp="" class="group lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_S7qWg-gk" data-vp="" class="when lay_JnNaZ2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_xjk8L4-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">Memberships</p>
+</div>
+<div  id="Flex_qlGVw2-gk" data-vp="" class="entries lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<div  id="Flex_8X93g3-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_X4mxK3-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Member of Hague Artist Association</p>
+<div  id="Flex_l561K3-gk" data-vp="" class="links lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Redi_cSt892-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.hagueartists.com">
+<p  id="Text_8b69W4-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.hagueartists.com</p>
+</a>
+<a  id="Redi_Wa3pE1-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="http://www.haagsekunstnaars.nl">
+<p  id="Text_taodR-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">www.haagsekunstnaars.nl</p>
+</a>
+</div>
+</div>
+<div  id="Flex_NoXCW1-gk" data-vp="" class="lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_e6O051-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_ANwY6 ">Member of the Danish Association of Artists (Billedkunstnernes Forbund)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body>
+</html>

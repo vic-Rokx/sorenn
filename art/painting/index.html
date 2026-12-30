@@ -1,0 +1,497 @@
+<!doctype html>
+<html data-vapor-wasm="/_vapor/vapor.0a7ecc0924.wasm" data-vapor-browser="/_vapor/browser.4c4c45d709.js" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paintings - Soren Nellemann</title>
+    <meta name="description" content="Paintings by Søren Nellemann." />
+    <link rel="canonical" href="https://sorenn.com/art/painting" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Paintings - Soren Nellemann" />
+    <meta property="og:description" content="Paintings by Søren Nellemann." />
+    <meta property="og:url" content="https://sorenn.com/art/painting" />
+    <meta property="og:image" content="https://sorenn.com/assets/landingpage.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <meta name="google-site-verification" content="12aR_338F0VaglKbfvPLczdZV_Ej6AVx9Ef7M4ULfLU" />
+    <link rel="icon" href="/assets/icon.webp" type="image/webp" />
+    <link rel="preload" href="/assets/fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/_vapor/vapor.0a7ecc0924.wasm" as="fetch" type="application/wasm" crossorigin />
+    <script>
+      // Before the first paint, so a dark page never flashes white.
+      if ((localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark")
+        document.documentElement.setAttribute("data-theme", "dark");
+      // Going from page to page loads no HTML, so the tab gets its title here.
+      addEventListener("DOMContentLoaded", () => {
+        const show = () => {
+          const title = document.querySelector("[data-title]")?.getAttribute("data-title");
+          if (title && title !== document.title) document.title = title;
+        };
+        new MutationObserver(show).observe(document.getElementById("contents"), {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["data-title"],
+        });
+      });
+    </script>
+    <script type="module" src="/_vapor/bundle.f876e00f54.js"></script>
+    <style>
+      :root {
+        --header: 60px;
+        --gutter: 50px;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        background-color: rgb(var(--background));
+        color: rgb(var(--text));
+      }
+      div,
+      p {
+        min-width: 0;
+      }
+      p,
+      h1,
+      h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        appearance: none;
+        border: 0;
+        padding: 0;
+        background: none;
+      }
+      :focus-visible {
+        outline: 2px solid rgb(var(--text));
+        outline-offset: 4px;
+      }
+
+      /* For screen readers and search engines. */
+      #contents .unseen {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* Around every page */
+      #contents .header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        height: var(--header);
+        padding: 0 var(--gutter);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        background: rgb(var(--background));
+      }
+      #contents .mark {
+        justify-self: start;
+        display: block;
+      }
+      #contents .mark img {
+        display: block;
+        width: 32px;
+        height: 32px;
+      }
+      #contents .wide {
+        justify-self: end;
+      }
+      #contents .menu-button {
+        display: none;
+        justify-self: end;
+        padding: 12px 0 12px 12px;
+      }
+      #contents .side {
+        position: fixed;
+        z-index: 5;
+        top: var(--header);
+        left: var(--gutter);
+        align-items: flex-start;
+        gap: 9px;
+      }
+      #contents .place {
+        display: block;
+        width: fit-content;
+        border-bottom: 1px solid transparent;
+        cursor: pointer;
+      }
+      #contents .side .place,
+      #contents .links .place {
+        border-bottom-color: rgb(var(--line));
+      }
+      #contents .place:hover,
+      #contents .place[aria-current="page"] {
+        border-bottom-color: rgb(var(--text));
+      }
+      #contents .theme::after {
+        content: "./dark";
+        font: 500 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      [data-theme="dark"] #contents .theme::after {
+        content: "./light";
+      }
+      #contents #menu {
+        display: none;
+      }
+
+      /* A picture is as large as fits in --w by --h, and never cut. */
+      #contents .picture {
+        display: block;
+        width: min(var(--w), var(--h) * (var(--ratio)));
+        height: auto;
+        aspect-ratio: var(--ratio);
+      }
+
+      /* The front page */
+      #contents .front {
+        --w: 60vw;
+        --h: calc(100dvh - var(--header) - 120px);
+        width: 100%;
+        height: calc(100dvh - var(--header));
+        overflow: hidden;
+      }
+      #contents .frame {
+        position: relative;
+        display: block;
+      }
+      #contents .frame::before,
+      #contents .frame::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        border: 0 solid rgb(var(--line));
+      }
+      #contents .frame::before {
+        inset: 0 -100vw;
+        border-block-width: 1px;
+      }
+      #contents .frame::after {
+        inset: -100vh 0;
+        border-inline-width: 1px;
+      }
+      #contents .enter {
+        position: absolute;
+        right: 4px;
+        bottom: 100%;
+        width: auto;
+      }
+      #contents .frame:hover .enter {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Lists of works */
+      #contents .works {
+        --w: 50vw;
+        --h: calc(100dvh - var(--header) - 60px);
+        width: 100%;
+        align-items: center;
+        gap: 110px;
+        padding: 4px 0 110px;
+      }
+      #contents .work {
+        position: relative;
+        display: block;
+      }
+      #contents .caption {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        /* To the edge of the window. */
+        width: calc(50vw - 50%);
+        padding-left: 8px;
+      }
+      #contents .caption p {
+        width: 100%;
+      }
+      #contents .caption p:first-child {
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid rgb(var(--line));
+      }
+      #contents .work:hover .caption p:first-child {
+        border-bottom-color: rgb(var(--text));
+      }
+
+      /* One work */
+      #contents .one {
+        --w: calc(100vw - 420px);
+        --h: calc(100dvh - var(--header) - 70px);
+        width: 100%;
+        align-items: center;
+        padding: 4px 0 24px;
+      }
+      /* As wide as the picture, unless that is too narrow for the words. */
+      #contents .below {
+        width: max(340px, min(var(--w), var(--h) * (var(--ratio))));
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        padding-top: 14px;
+      }
+      #contents .turn {
+        flex: none;
+      }
+      /* Room for medium and size, so they show without scrolling. */
+      #contents .with-facts {
+        --h: calc(100dvh - var(--header) - 125px);
+      }
+      #contents .title {
+        flex-wrap: wrap;
+        gap: 0 14px;
+      }
+
+      #contents .nothing {
+        width: 100%;
+        height: calc(100dvh - var(--header) * 2);
+        padding: 0 20px;
+      }
+
+      /* The CV */
+      #contents .cv {
+        width: calc(100% - 480px);
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 40px 0 110px;
+        gap: 56px;
+      }
+      #contents .cv-title {
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      #contents .part {
+        width: 100%;
+        gap: 24px;
+        padding-top: 16px;
+        border-top: 1px solid rgb(var(--line));
+      }
+      #contents .part-title {
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      #contents .group {
+        width: 100%;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      #contents .when {
+        flex: 0 0 110px;
+      }
+      #contents .entries {
+        flex: 1;
+        gap: 16px;
+      }
+      #contents .statement {
+        padding-left: 134px;
+      }
+      #contents .links {
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding-top: 4px;
+      }
+
+      @media (max-width: 1023px) {
+        :root {
+          --gutter: 28px;
+        }
+        /* The name moves aside, as the links need the middle. */
+        #contents .header {
+          grid-template-columns: auto auto 1fr;
+          column-gap: 16px;
+        }
+        #contents .cv {
+          width: calc(100% - 230px);
+          margin: 0 28px 0 auto;
+        }
+        #contents .group {
+          flex-direction: column;
+          gap: 8px;
+        }
+        #contents .when {
+          flex: none;
+        }
+        #contents .when:empty {
+          display: none;
+        }
+        #contents .statement {
+          padding-left: 0;
+        }
+      }
+
+      @media (max-width: 767px) {
+        :root {
+          --gutter: 14px;
+        }
+        #contents .header {
+          grid-template-columns: 1fr auto 1fr;
+          column-gap: 0;
+        }
+        #contents .side,
+        #contents .wide {
+          display: none;
+        }
+        #contents .menu-button {
+          display: block;
+        }
+        #contents #menu {
+          display: flex;
+          position: fixed;
+          z-index: 9;
+          inset: var(--header) 0 0;
+          align-items: flex-start;
+          gap: 4px;
+          padding: 16px var(--gutter);
+          overflow-y: auto;
+          background: rgb(var(--background));
+        }
+        #contents #menu .place {
+          padding: 8px 0;
+        }
+        #contents #menu .place p,
+        #contents #menu .theme::after {
+          font-size: 20px;
+        }
+        #contents .front {
+          --w: 90vw;
+        }
+        #contents .works,
+        #contents .one {
+          --w: 100vw;
+          gap: 48px;
+          padding-top: 0;
+        }
+        #contents .one {
+          gap: 0;
+        }
+        #contents .caption {
+          position: static;
+          width: 100vw;
+          margin-left: calc(50% - 50vw);
+          padding: 10px var(--gutter) 0;
+        }
+        #contents .below {
+          width: 100%;
+          padding: 14px var(--gutter) 0;
+        }
+        #contents .cv {
+          width: 100%;
+          margin: 0;
+          padding: 24px var(--gutter) 72px;
+          gap: 44px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/_vapor/style.3b83b03a8d.css" />
+  <link rel="stylesheet" href="/_vapor/style_variables.c2a41789b6.css" /></head>
+
+  <body>
+    <main id="contents" style="display: contents"><div  id="Flex_OIm3f-gk" data-vp="" class="page lay_uFXEF3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " data-title="Paintings - Soren Nellemann">
+<div  id="Flex_zqROb2-gk" data-vp="" class="header lay_dT2cg3 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="Link_tAFOP3-gk" data-vp="" class="mark lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/">
+<img  id="Imag_5n7b21-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " width="32" height="32" src="/assets/icon.webp"alt="">
+</img>
+</a>
+<a  id="Link_caJVN4-gk" data-vp="" class="name lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/">
+<p  id="Text_1zlk94-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">Soren Nellemann</p>
+</a>
+<div  id="Flex_yZFmH2-gk" data-vp="" class="wide lay_XKzRA2 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<button  id="CtxB_y64pK4-gk" data-vp="" class="place theme lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_yEyei2 " aria-label="Switch between light and dark">
+</button>
+<a  id="Redi_HALd2-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="https://www.instagram.com/soren_nellemann/">
+<p  id="Text_QXyWl3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./instagram</p>
+</a>
+<a  id="Redi_dzk1X-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="mailto:sorenrokx@gmail.com">
+<p  id="Text_QA96p1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./contact</p>
+</a>
+<a  id="Link_XAXRz1-gk" data-vp="" class="place lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/cv">
+<p  id="Text_2A36x1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./cv</p>
+</a>
+</div>
+<button  id="CtxB_SRxYO2-gk" data-vp="" class="menu-button lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_yEyei2 " aria-expanded="false" aria-controls="menu">
+<p  id="Text_RDRS7-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">./menu</p>
+</button>
+</div>
+<div  id="Flex_4IigU-gk" data-vp="" class="side lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " role="navigation" aria-label="Art">
+<a  id="Link_1Y8441-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art">
+<p  id="Text_GwdxK1-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">art</p>
+</a>
+<a  id="Link_rzQWV3-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="page" href="/art/painting">
+<p  id="Text_8QAJl2-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">paintings</p>
+</a>
+<a  id="Link_KFZ9a1-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art/sculpture">
+<p  id="Text_FqgsS3-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">sculptures</p>
+</a>
+<a  id="Link_138h82-gk" data-vp="" class="place lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " aria-current="false" href="/art/drawing">
+<p  id="Text_FwVyq-gk" data-vp="" class="lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">drawings</p>
+</a>
+</div>
+<section  id="Inte_EHeWX-gk" data-vp="" class="content lay_CbodI1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<h1  id="Head_9t67K4-gk" data-vp="" class="unseen lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">paintings
+</h1>
+<div  id="Flex_ZATGq2-gk" data-vp="" class="works lay_GRyly1 pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<a  id="work-still-life" data-vp="" class="work lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/art/painting/still-life">
+<img  id="Imag_7st3b1-gk" data-vp="" style="--ratio: 2460 / 1749;" class="picture lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " width="2460" height="1749" srcset="/assets/dead-800.webp 800w, /assets/dead-1600.webp 1600w, /assets/dead.webp 2460w" sizes="(max-width: 767px) 100vw, 50vw" loading="eager" fetchpriority="high" src="/assets/dead.webp"alt="Painting: a large red bowl on a warped chequered floor, with a cream cake, a blue patch covered in white scribbles and a pale figure at the edge.">
+</img>
+<div  id="Flex_grl9q3-gk" data-vp="" class="caption lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_gHxUJ2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">.Still Life</p>
+<p  id="Text_ttQfM-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">:March 2025</p>
+</div>
+</a>
+<a  id="work-cowboy" data-vp="" class="work lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/art/painting/cowboy">
+<img  id="Imag_7dnr73-gk" data-vp="" style="--ratio: 1600 / 1462;" class="picture lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " width="1600" height="1462" srcset="/assets/finger-800.webp 800w, /assets/finger.webp 1600w" sizes="(max-width: 767px) 100vw, 50vw" loading="lazy" src="/assets/finger.webp"alt="Painting: a grinning purple figure strides through a moonlit desert with a cactus, a turquoise hippo and a skull on a striped blanket.">
+</img>
+<div  id="Flex_EWa1m3-gk" data-vp="" class="caption lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_dh9E84-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">.Cowboy</p>
+<p  id="Text_HE7i11-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">:March 2025</p>
+</div>
+</a>
+<a  id="work-dog" data-vp="" class="work lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/art/painting/dog">
+<img  id="Imag_CTgAT1-gk" data-vp="" style="--ratio: 1600 / 1253;" class="picture lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " width="1600" height="1253" srcset="/assets/dog-800.webp 800w, /assets/dog.webp 1600w" sizes="(max-width: 767px) 100vw, 50vw" loading="lazy" src="/assets/dog.webp"alt="Painting: a red cartoon dog bites into a cheese beside a pear and a cut lemon, while a green monster leaps out of the dark.">
+</img>
+<div  id="Flex_zTCXA3-gk" data-vp="" class="caption lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_2EA4C4-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">.Dog</p>
+<p  id="Text_N9Nzo-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">:Feb 2025</p>
+</div>
+</a>
+<a  id="work-killer" data-vp="" class="work lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " href="/art/painting/killer">
+<img  id="Imag_EbdWx3-gk" data-vp="" style="--ratio: 976 / 1600;" class="picture lay_V3OEY pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 " width="976" height="1600" srcset="/assets/killer-800.webp 800w, /assets/killer.webp 976w" sizes="(max-width: 767px) 100vw, 50vw" loading="lazy" src="/assets/killer.webp"alt="Painting: a wild-eyed cartoon figure raises a knife over a red bowl, among bright blocks of paint and scratched white line drawings.">
+</img>
+<div  id="Flex_keXMc-gk" data-vp="" class="caption lay_VXlat pos_e8wtf3 mapa_CrkEb2 vis_OuuVE2 ">
+<p  id="Text_OoSUg2-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_wJBsW2 ">.Killer</p>
+<p  id="Text_EqXL53-gk" data-vp="" class="lay_4gmwp pos_e8wtf3 mapa_CrkEb2 vis_lALhx3 ">:August 2024</p>
+</div>
+</a>
+</div>
+</section>
+</div>
+</main>
+</body>
+</html>

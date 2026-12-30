@@ -1,0 +1,14 @@
+:root {
+--text:0,0,0;;
+--background:255,255,255;;
+--muted:95,95,95;;
+--line:222,222,222;;
+}
+[data-theme="dark"] {
+--text:234,234,234;;
+--background:15,15,15;;
+--muted:160,160,160;;
+--line:48,48,48;;
+}
+@font-face{font-family:"Montserrat";src:url("/assets/fonts/Montserrat-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+html body{font-family:Montserrat, system-ui, sans-serif}
